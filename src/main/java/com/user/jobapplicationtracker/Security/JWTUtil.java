@@ -20,8 +20,8 @@ public class JWTUtil {
     @Value("${jwt.secret}")
     private String jwtSecret;
 
-    @Value("${jwt.expiration}")
-    private int jwtExpirationMs;
+    @Value("${jwt.expiration:3600000}")
+    private long jwtExpirationMs;
     
 
     private SecretKey key;
