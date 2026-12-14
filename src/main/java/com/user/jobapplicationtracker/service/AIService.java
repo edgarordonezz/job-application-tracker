@@ -20,7 +20,7 @@ public class AIService {
     private String apiKey;
 
     private static final String API_URL = 
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=";
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
 
     public String scoreJobMatch (String resume, String jobDescription) {
         try {
@@ -28,6 +28,7 @@ public class AIService {
 
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.set("x-goog-api-key", apiKey);
 
             String prompt = String.format("""
                     Given this resume and job description, score how well the candidate
@@ -46,7 +47,7 @@ public class AIService {
 
             // Call gemini
             ResponseEntity<Map> response = restTemplate.postForEntity(
-                API_URL + apiKey, request, Map.class);
+                API_URL, request, Map.class);
 
             // Parse response
             List<Map<String, Object>> candidates =
