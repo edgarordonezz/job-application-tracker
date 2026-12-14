@@ -47,12 +47,12 @@ public class JWTAuthFilter extends OncePerRequestFilter {
                 // register it so Spring Security treats this request as authenticated
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             }
-            // pass the single request to the next stage ()
-            filterChain.doFilter(request, response); // <- runs regardless of whether the if succeeded
         } catch (Exception e) {
-            log.error("JWT filter error: {}", e.getMessage());
-            filterChain.doFilter(request, response);
+            log.error("Cannot set user authentication: {}", e.getMessage());
+            SecurityContextHolder.clearContext();
         }
+        // always run once
+        filterChain.doFilter(request, response);
     }
 
     private String parseJwt(HttpServletRequest request) {
