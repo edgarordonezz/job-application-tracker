@@ -105,7 +105,7 @@
   .page-header p { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
 
   /* Stats row */
-  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 32px; }
+  .stats-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 32px; }
   .stat-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -237,6 +237,7 @@
   .badge-APPLIED { background: var(--blue-dim); color: var(--blue); }
   .badge-INTERVIEWING { background: var(--amber-dim); color: var(--amber); }
   .badge-OFFERED { background: var(--accent-dim); color: var(--accent); }
+  .badge-ACCEPTED { background: var(--accent); color: #0d1a00; }
   .badge-REJECTED { background: var(--red-dim); color: var(--red); }
   .badge-PENDING { background: var(--purple-dim); color: var(--purple); }
 
@@ -507,6 +508,10 @@
           <div class="stat-label">Rejected</div>
           <div class="stat-value" style="color: var(--red)" id="stat-rejected">0</div>
         </div>
+        <div class="stat-card">
+          <div class="stat-label">Accepted</div>
+          <div class="stat-value" style="color: var(--accent)" id="stat-accepted">0</div>
+        </div>
       </div>
 
       <div class="toolbar">
@@ -519,6 +524,7 @@
             <option value="">All statuses</option>
             <option value="APPLIED">Applied</option>
             <option value="INTERVIEWING">Interview</option>
+            <option value="ACCEPTED">Accepted</option>
             <option value="OFFERED">Offered</option>
             <option value="REJECTED">Rejected</option>
           </select>
@@ -623,6 +629,7 @@
           <option value="APPLIED">Applied</option>
           <option value="INTERVIEWING">Interview</option>
           <option value="OFFERED">Offered</option>
+          <option value="ACCEPTED">Accepted</option>
           <option value="REJECTED">Rejected</option>
         </select>
       </div>
@@ -787,6 +794,8 @@ function updateStats() {
   document.getElementById('stat-total').textContent = apps.length;
   document.getElementById('stat-interview').textContent = apps.filter(a => a.status === 'INTERVIEWING').length;
   document.getElementById('stat-offered').textContent = apps.filter(a => a.status === 'OFFERED').length;
+  document.getElementById('stat-offered').textContent = apps.filter(a => ['OFFERED', 'ACCEPTED'].includes(a.status)).length;
+  document.getElementById('stat-accepted').textContent = apps.filter(a => a.status === 'ACCEPTED').length;
   document.getElementById('stat-rejected').textContent = apps.filter(a => a.status === 'REJECTED').length;
   document.getElementById('app-count').textContent = apps.length + ' application' + (apps.length !== 1 ? 's' : '');
 }
